@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Account — UDAY Bank</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .info-box {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  .info-box h4 { color: var(--gold); font-size:13px; margin-bottom:8px; }
+  .info-box ul { padding-left:18px; }
+  .info-box li { color: var(--muted); font-size:13px; line-height:1.8; }
+  .acc-type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .acc-type-option {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .acc-type-option input[type=radio] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+  }
+  .acc-type-option:has(input:checked) {
+    border-color: var(--gold);
+    background: var(--gold-dim);
+  }
+  .acc-type-option .opt-icon { font-size: 24px; margin-bottom: 8px; display:block; }
+  .acc-type-option .opt-name { font-size: 14px; font-weight: 600; }
+  .acc-type-option .opt-desc { font-size: 12px; color: var(--muted); margin-top:4px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="dashboard.jsp" class="nav-logo">UDAY<span>BANK</span></a>
+  <div class="nav-links">
+    <a href="dashboard.jsp">Dashboard</a>
+    <a href="transfer.jsp">Transfer</a>
+    <a href="loan.jsp">Loans</a>
+  </div>
+  <div class="nav-user">
+    <a href="logout" class="btn-logout">Sign Out</a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="page-title">Open New Account</div>
+  <div class="page-subtitle">Choose your account type and set up your banking PIN</div>
+
+  <div id="alertBox" style="display:none" class="alert"></div>
+
+  <div style="max-width:640px">
+    <form action="createAccount" method="post" id="accForm">
+
+      <!-- Account Type Selection -->
+      <div class="section-title" style="font-family:'Cormorant Garamond',serif; font-size:18px; margin-bottom:16px; color:var(--muted); font-weight:400">Select Account Type</div>
+      <div class="acc-type-grid">
+        <label class="acc-type-option">
+          <input type="radio" name="accType" value="SAVINGS" checked>
+          <span class="opt-icon">💰</span>
+          <div class="opt-name">Savings Account</div>
+          <div class="opt-desc">3.5% p.a. interest. Ideal for personal savings.</div>
+        </label>
+        <label class="acc-type-option">
+          <input type="radio" name="accType" value="CURRENT">
+          <span class="opt-icon">🏢</span>
+          <div class="opt-name">Current Account</div>
+          <div class="opt-desc">No interest. Best for businesses & frequent transactions.</div>
+        </label>
+        <label class="acc-type-option">
+          <input type="radio" name="accType" value="FD">
+          <span class="opt-icon">📈</span>
+          <div class="opt-name">Fixed Deposit (FD)</div>
+          <div class="opt-desc">Up to 7.5% p.a. Lock funds for higher returns.</div>
+        </label>
+        <label class="acc-type-option">
+          <input type="radio" name="accType" value="RD">
+          <span class="opt-icon">📅</span>
+          <div class="opt-name">Recurring Deposit (RD)</div>
+          <div class="opt-desc">5.5% p.a. Monthly deposits for disciplined saving.</div>
+        </label>
+      </div>
+
+      <!-- Initial Balance -->
+      <div class="form-group">
+        <label>Initial Deposit Amount (₹)</label>
+        <input type="number" name="balance" class="form-control" placeholder="Minimum ₹500" min="500" required>
+      </div>
+
+      <!-- PIN -->
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Set 4-Digit PIN</label>
+          <input type="password" name="pin" id="pin1" class="form-control" placeholder="••••" maxlength="4" pattern="\d{4}" required>
+        </div>
+        <div class="form-group">
+          <label>Confirm PIN</label>
+          <input type="password" id="pin2" class="form-control" placeholder="••••" maxlength="4" required>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h4>⚠️ Important</h4>
+        <ul>
+          <li>Your PIN is required for all transactions. Keep it confidential.</li>
+          <li>Minimum initial deposit: ₹500 for Savings, ₹5,000 for Current.</li>
+          <li>Your Customer ID is automatically linked to this account.</li>
+        </ul>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Open Account</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const err = params.get('error');
+  const box = document.getElementById('alertBox');
+  if (err) { box.textContent = err; box.className = 'alert alert-danger'; box.style.display='flex'; }
+
+  document.getElementById('accForm').addEventListener('submit', function(e) {
+    const p1 = document.getElementById('pin1').value;
+    const p2 = document.getElementById('pin2').value;
+    if (p1 !== p2) {
+      e.preventDefault();
+      box.textContent = 'PINs do not match!';
+      box.className = 'alert alert-danger';
+      box.style.display = 'flex';
+    }
+  });
+</script>
+</body>
+</html>
